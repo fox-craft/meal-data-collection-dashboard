@@ -1,0 +1,10 @@
+'use client';
+import { createContext, useContext } from 'react';
+import type { Me } from './types';
+
+export const MeContext = createContext<Me | null>(null);
+export const useMe = () => useContext(MeContext);
+export const useCan = () => {
+  const me = useMe();
+  return (perm: string) => Boolean(me?.permissions.includes(perm));
+};

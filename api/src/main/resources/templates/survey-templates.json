@@ -1,0 +1,488 @@
+{
+ "icca_activity_report": {
+  "metrics": [
+   {
+    "key": "p_total",
+    "label": "Participants",
+    "field": "p_total",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "p_female",
+    "label": "Women participants",
+    "field": "p_female",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "p_male",
+    "label": "Men participants",
+    "field": "p_male",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "cost_kes",
+    "label": "Activity cost",
+    "field": "cost_kes",
+    "kind": "SUM",
+    "unit": "KES"
+   },
+   {
+    "key": "activity_type",
+    "label": "Activity type",
+    "field": "activity_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "results_r_goal",
+    "label": "Results reported by goal",
+    "field": "results.r_goal",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "funder",
+    "label": "Funding source",
+    "field": "funder",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "geo_level",
+    "label": "Geographic level",
+    "field": "geo_level",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "notPersonal": [
+   "gps",
+   "site_name"
+  ]
+ },
+ "icca_sed_annual": {
+  "metrics": [
+   {
+    "key": "own_source_revenue",
+    "label": "Own-source revenue",
+    "field": "own_source_revenue",
+    "kind": "SUM",
+    "unit": "KES"
+   },
+   {
+    "key": "total_employment",
+    "label": "People employed",
+    "field": "total_employment",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "community_investment",
+    "label": "Community investment",
+    "field": "community_investment",
+    "kind": "SUM",
+    "unit": "KES"
+   },
+   {
+    "key": "rangers_female",
+    "label": "Women rangers",
+    "field": "rangers_female",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "report_year",
+    "label": "Reporting year",
+    "field": "report_year",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ]
+ },
+ "icca_perception_survey": {
+  "metrics": [
+   {
+    "key": "q_comm_score",
+    "label": "Communication score (1-5)",
+    "field": "q_comm",
+    "kind": "AVG_POSITIVE",
+    "unit": "score"
+   },
+   {
+    "key": "q_support_score",
+    "label": "Technical support score (1-5)",
+    "field": "q_support",
+    "kind": "AVG_POSITIVE",
+    "unit": "score"
+   },
+   {
+    "key": "resp_type",
+    "label": "Respondent type",
+    "field": "resp_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "sex",
+    "label": "Sex",
+    "field": "sex",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "q_comm",
+    "label": "Communication",
+    "field": "q_comm",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "q_meet_relevance",
+    "label": "Relevance of meeting content",
+    "field": "q_meet_relevance",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "q_advocacy",
+    "label": "Advocacy with the county",
+    "field": "q_advocacy",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ]
+ },
+ "icca_household_survey": {
+  "metrics": [
+   {
+    "key": "tlu",
+    "label": "Livestock holding",
+    "field": "tlu",
+    "kind": "AVG",
+    "unit": "TLU"
+   },
+   {
+    "key": "hh_size",
+    "label": "Household size",
+    "field": "hh_size",
+    "kind": "AVG",
+    "unit": "people"
+   },
+   {
+    "key": "benefit_share",
+    "label": "Households receiving benefits",
+    "field": "has_benefit",
+    "kind": "AVG",
+    "unit": "share"
+   },
+   {
+    "key": "main_income",
+    "label": "Main income source",
+    "field": "main_income",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "benefits",
+    "label": "Benefits received",
+    "field": "benefits",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "hwc_experienced",
+    "label": "Loss from wildlife",
+    "field": "hwc_experienced",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "head_sex",
+    "label": "Sex of household head",
+    "field": "head_sex",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ]
+ },
+ "icca_governance_scorecard": {
+  "metrics": [
+   {
+    "key": "score_pct",
+    "label": "Governance score",
+    "field": "score_pct",
+    "kind": "AVG",
+    "unit": "%"
+   },
+   {
+    "key": "pct_women_board",
+    "label": "Women on boards",
+    "field": "pct_women_board",
+    "kind": "AVG",
+    "unit": "%"
+   },
+   {
+    "key": "meets_minimum",
+    "label": "Meets minimum standard",
+    "field": "meets_minimum",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "assess_year",
+    "label": "Assessment year",
+    "field": "assess_year",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ]
+ },
+ "icca_wildlife_observation": {
+  "metrics": [
+   {
+    "key": "n_total",
+    "label": "Animals counted",
+    "field": "n_total",
+    "kind": "SUM",
+    "unit": "animals"
+   },
+   {
+    "key": "species",
+    "label": "Species",
+    "field": "species",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "obs_type",
+    "label": "Observation type",
+    "field": "obs_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "sp_group",
+    "label": "Species group",
+    "field": "sp_group",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "sensitiveWhen": {
+   "sensitive": [
+    "yes"
+   ],
+   "obs_type": [
+    "carcass"
+   ]
+  },
+  "notPersonal": [
+   "gps"
+  ]
+ },
+ "icca_hwc_incident": {
+  "metrics": [
+   {
+    "key": "lk_cattle",
+    "label": "Cattle lost",
+    "field": "lk_cattle",
+    "kind": "SUM",
+    "unit": "head"
+   },
+   {
+    "key": "lk_shoats",
+    "label": "Sheep and goats lost",
+    "field": "lk_shoats",
+    "kind": "SUM",
+    "unit": "head"
+   },
+   {
+    "key": "n_victims",
+    "label": "People injured or killed",
+    "field": "n_victims",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "hwc_types",
+    "label": "Incident type",
+    "field": "hwc_types",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "species",
+    "label": "Species responsible",
+    "field": "species",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "verified_kws",
+    "label": "Verified by KWS",
+    "field": "verified_kws",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ]
+ },
+ "icca_security_incident": {
+  "metrics": [
+   {
+    "key": "stolen_cattle",
+    "label": "Cattle stolen",
+    "field": "stolen_cattle",
+    "kind": "SUM",
+    "unit": "head"
+   },
+   {
+    "key": "recovered_cattle",
+    "label": "Cattle recovered",
+    "field": "recovered_cattle",
+    "kind": "SUM",
+    "unit": "head"
+   },
+   {
+    "key": "sec_type",
+    "label": "Incident type",
+    "field": "sec_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "resolution",
+    "label": "Resolution",
+    "field": "resolution",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "restricted": true
+ },
+ "icca_rangeland_monitoring": {
+  "metrics": [
+   {
+    "key": "pct_perennial_grass",
+    "label": "Perennial grass cover",
+    "field": "pct_perennial_grass",
+    "kind": "AVG",
+    "unit": "%"
+   },
+   {
+    "key": "pct_bare",
+    "label": "Bare ground",
+    "field": "pct_bare",
+    "kind": "AVG",
+    "unit": "%"
+   },
+   {
+    "key": "grazing_pressure",
+    "label": "Grazing pressure",
+    "field": "grazing_pressure",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "season",
+    "label": "Monitoring round",
+    "field": "season",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "erosion",
+    "label": "Erosion",
+    "field": "erosion",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "notPersonal": [
+   "gps",
+   "plot_id"
+  ]
+ },
+ "icca_water_point": {
+  "metrics": [
+   {
+    "key": "livestock_using",
+    "label": "Livestock watering per day",
+    "field": "livestock_using",
+    "kind": "SUM",
+    "unit": "head"
+   },
+   {
+    "key": "wp_status",
+    "label": "Status",
+    "field": "wp_status",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "wp_type",
+    "label": "Type",
+    "field": "wp_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "wp_level",
+    "label": "Water level",
+    "field": "wp_level",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "notPersonal": [
+   "gps",
+   "wp_id",
+   "wp_name"
+  ]
+ },
+ "icca_restoration_site": {
+  "metrics": [
+   {
+    "key": "area_ha",
+    "label": "Area mapped",
+    "field": "area_ha",
+    "kind": "SUM",
+    "unit": "ha"
+   },
+   {
+    "key": "n_bunds",
+    "label": "Bunds dug or repaired",
+    "field": "n_bunds",
+    "kind": "SUM",
+    "unit": "bunds"
+   },
+   {
+    "key": "w_total",
+    "label": "Community members engaged",
+    "field": "w_total",
+    "kind": "SUM",
+    "unit": "people"
+   },
+   {
+    "key": "visit_type",
+    "label": "Visit type",
+    "field": "visit_type",
+    "kind": "CATEGORY",
+    "unit": null
+   },
+   {
+    "key": "technique",
+    "label": "Technique",
+    "field": "technique",
+    "kind": "CATEGORY",
+    "unit": null
+   }
+  ],
+  "notPersonal": [
+   "site_polygon",
+   "site_id"
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: icca-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/icca}
+    username: ${DB_USER:icca}
+    password: ${DB_PASSWORD:icca}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: always
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Keycloak realm issuer, as it appears in tokens (the URL the browser uses)
+          issuer-uri: ${KEYCLOAK_ISSUER:http://localhost/keycloak/realms/icca}
+          # Optional: fetch keys over the internal network when the issuer host is not reachable from the API
+          jwk-set-uri: ${KEYCLOAK_JWKS_URI:}
+
+app:
+  timezone: Africa/Nairobi
+  sync:
+    cron: ${SYNC_CRON:${KOBO_SYNC_CRON:0 */15 * * * *}}              # incremental, every 15 minutes
+    full-cron: ${FULL_SYNC_CRON:${KOBO_FULL_SYNC_CRON:0 30 1 * * *}}  # full refresh nightly at 01:30 (picks up edits)
+    on-startup: ${SYNC_ON_STARTUP:${KOBO_SYNC_ON_STARTUP:true}}
+    allow-private-hosts: ${SOURCE_ALLOW_PRIVATE_HOSTS:false}          # survey servers on a private network or over http
+    mock-submissions: 250
+  # Source created for the parent entity on first start; more are added in the UI
+  default-source:
+    type: ${SOURCE_TYPE:${KOBO_MODE:live}}                            # live/kobo | mock | odk_central | survey123
+    url: ${SOURCE_URL:${KOBO_URL:https://kf.kobotoolbox.org}}
+    token: ${SOURCE_TOKEN:${KOBO_TOKEN:}}
+    include-ids: ${KOBO_INCLUDE_UIDS:}                                # comma-separated form ids; empty = all
+  security:
+    audience: ${KEYCLOAK_AUDIENCE:icca-api}
+    client-id: icca-api
+    dev-hmac-secret: ${DEV_HMAC_SECRET:}
+    secret-key: ${APP_SECRET_KEY:}                                    # encrypts stored platform credentials
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+  bootstrap:
+    root-entity-name: ${ROOT_ENTITY_NAME:}
+    super-admin-username: ${SUPERADMIN_USERNAME:super.admin}
+    super-admin-email: ${SUPERADMIN_EMAIL:}
+    super-admin-password: ${SUPERADMIN_PASSWORD:}
+  identity:                                                           # lets administrators create logins
+    admin-url: ${KEYCLOAK_ADMIN_URL:}
+    realm: ${KEYCLOAK_REALM:icca}
+    client-id: ${KEYCLOAK_PROVISIONER_CLIENT:icca-provisioner}
+    client-secret: ${KEYCLOAK_PROVISIONER_SECRET:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    com.amilenafrica.icca: INFO

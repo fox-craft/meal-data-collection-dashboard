@@ -1,0 +1,8 @@
+# Local development without Keycloak or a survey server:
+#   SPRING_PROFILES_ACTIVE=dev DEV_HMAC_SECRET=<32+ chars> ./gradlew bootRun
+# Accepts HS256 tokens signed with DEV_HMAC_SECRET and generates synthetic data from the ICCA forms.
+app:
+  default-source:
+    type: mock
+  security:
+    audience: ""

@@ -1,0 +1,237 @@
+{
+  "realm": "icca",
+  "displayName": "ICCA Data Hub",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": true,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 2400,
+  "ssoSessionMaxLifespan": 36000,
+  "passwordPolicy": "length(10) and notUsername and upperCase(1) and digits(1)",
+  "roles": {
+    "realm": [
+      {
+        "name": "icca-admin",
+        "description": "Administrator of the ICCA data platform"
+      },
+      {
+        "name": "data-officer",
+        "description": "Data team: collects and processes data, sees personal information of their entity"
+      },
+      {
+        "name": "icca-manager",
+        "description": "ICCA manager: all surveys and conservancies"
+      },
+      {
+        "name": "conservancy-manager",
+        "description": "Manager of one member conservancy (set it on the user under Administration > Users)"
+      },
+      {
+        "name": "security-officer",
+        "description": "Access to restricted security data"
+      },
+      {
+        "name": "viewer",
+        "description": "Read-only access"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "icca-web",
+      "name": "ICCA Data Hub (web)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_WEB_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "${PUBLIC_URL}",
+      "baseUrl": "/",
+      "redirectUris": [
+        "${PUBLIC_URL}/api/auth/callback/keycloak"
+      ],
+      "webOrigins": [
+        "${PUBLIC_URL}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${PUBLIC_URL}/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "icca-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "icca-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "icca-api",
+      "name": "ICCA API (resource server)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "icca-provisioner",
+      "name": "ICCA user provisioning (API service account)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_PROVISIONER_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "super.admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Super",
+      "lastName": "Administrator",
+      "email": "super.admin@example.org",
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${SUPERADMIN_PASSWORD}",
+          "temporary": true
+        }
+      ]
+    },
+    {
+      "username": "icca.admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "ICCA",
+      "lastName": "Administrator",
+      "email": "icca.admin@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ChangeMe!2026",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "icca-admin"
+      ],
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ]
+    },
+    {
+      "username": "data.officer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Data",
+      "lastName": "Officer",
+      "email": "data.officer@example.org",
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ChangeMe!2026",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "data-officer"
+      ]
+    },
+    {
+      "username": "icca.manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "ICCA",
+      "lastName": "Manager",
+      "email": "icca.manager@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ChangeMe!2026",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "icca-manager"
+      ],
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ]
+    },
+    {
+      "username": "leparua.manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Leparua",
+      "lastName": "Manager",
+      "email": "leparua.manager@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ChangeMe!2026",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "conservancy-manager"
+      ],
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ]
+    },
+    {
+      "username": "icca.viewer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "ICCA",
+      "lastName": "Viewer",
+      "email": "icca.viewer@example.org",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ChangeMe!2026",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "viewer"
+      ],
+      "requiredActions": [
+        "UPDATE_PASSWORD"
+      ]
+    },
+    {
+      "username": "service-account-icca-provisioner",
+      "enabled": true,
+      "serviceAccountClientId": "icca-provisioner",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users"
+        ]
+      }
+    }
+  ]
+}

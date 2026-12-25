@@ -1,0 +1,10 @@
+# Single public address: Keycloak under /keycloak, everything else is the web app.
+{$SITE_ADDRESS} {
+	redir /keycloak /keycloak/
+	handle /keycloak/* {
+		reverse_proxy keycloak:8081
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
