@@ -8,6 +8,10 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# map settings are fixed into the pages at build time
+ARG NEXT_PUBLIC_MAP_STYLE
+ARG NEXT_PUBLIC_BOUNDARIES_URL
+ENV NEXT_PUBLIC_MAP_STYLE=$NEXT_PUBLIC_MAP_STYLE NEXT_PUBLIC_BOUNDARIES_URL=$NEXT_PUBLIC_BOUNDARIES_URL
 RUN npm run build
 
 FROM node:26-alpine

@@ -79,9 +79,14 @@ Administrators create logins from *Users* and *Entities* through the Keycloak se
 - Delete or disable the test users.
 - Set a strong `APP_SECRET_KEY` and keep it: it encrypts the stored survey platform passwords and tokens.
 - Use HTTPS: set `PUBLIC_URL=https://your.domain` and `SITE_ADDRESS=your.domain`, and Caddy obtains the certificate.
-- The Keycloak admin console is reachable at `/keycloak/admin`. Use a strong `KEYCLOAK_ADMIN_PASSWORD`, or block it by adding this to `ops/Caddyfile`, next to the other `handle` blocks: `handle /keycloak/admin* { respond 403 }` on three lines.
+- The Keycloak admin console is reachable at `/keycloak/admin`. Use a strong `KEYCLOAK_ADMIN_PASSWORD`, or limit who reaches it with `ADMIN_ALLOWED_IPS`.
 
 To demo without a Kobo server, set `KOBO_MODE=mock`. The API then serves the 11 ICCA XLSForms bundled in `api/src/main/resources/mock/kobo-assets.json` and generates synthetic submissions from January 2025 to today. Mock locations are random points around approximate positions, not real data.
+
+## Production
+
+GitHub builds and publishes the images; Portainer deploys them by tag and never gets the code.
+See [deploy/README.md](deploy/README.md). The Compose setup above is for building and trying it locally.
 
 ## Generating secrets
 

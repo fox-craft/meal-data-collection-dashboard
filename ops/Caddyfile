@@ -1,7 +1,20 @@
 # Single public address: Keycloak under /keycloak, everything else is the web app.
+{
+	servers {
+		# a reverse proxy in front of this one, whose X-Forwarded-* headers are believed
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
 {$SITE_ADDRESS} {
 	redir /keycloak /keycloak/
 	handle /keycloak/* {
+		# the Keycloak admin console and admin API, from the listed addresses only
+		@admin_blocked {
+			path /keycloak/admin /keycloak/admin/*
+			not client_ip {$ADMIN_ALLOWED_IPS:0.0.0.0/0 ::/0}
+		}
+		respond @admin_blocked 403
 		reverse_proxy keycloak:8081
 	}
 	handle {

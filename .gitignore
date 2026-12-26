@@ -6,3 +6,4 @@ build/
 *.log
 public/maplibre/
 *.tsbuildinfo
+deploy/stack.env
