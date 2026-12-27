@@ -3,7 +3,7 @@
 #
 #   ops/generate-secrets.sh         print one key
 #   ops/generate-secrets.sh --env   create .env if needed and fill in the secrets still at their example values
-#   ops/generate-secrets.sh --deploy   the same for deploy/stack.env, the variables of the production stack
+#   ops/generate-secrets.sh --deploy   the same for deploy/.env, the variables of the production server
 set -euo pipefail
 
 uuid() {
@@ -25,7 +25,7 @@ value() {
 case "${1:-}" in
   "") secret; exit ;;
   --env) file=.env ;;
-  --deploy) file=deploy/stack.env ;;
+  --deploy) file=deploy/.env ;;
   *) echo "usage: $0 [--env|--deploy]" >&2; exit 2 ;;
 esac
 

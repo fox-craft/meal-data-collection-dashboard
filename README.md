@@ -85,7 +85,7 @@ To demo without a Kobo server, set `KOBO_MODE=mock`. The API then serves the 11 
 
 ## Production
 
-GitHub builds and publishes the images; Portainer deploys them by tag and never gets the code.
+GitHub builds and publishes the images; the server runs them with Docker Compose and never gets the code.
 See [deploy/README.md](deploy/README.md). The Compose setup above is for building and trying it locally.
 
 ## Generating secrets

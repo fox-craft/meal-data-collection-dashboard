@@ -1,6 +1,8 @@
-# Production stack for Portainer (Docker standalone). Uses published images only: nothing is built and no
-# repository is needed. Paste this file into the Portainer web editor and set the variables from stack.env.example.
-# To update: change IMAGE_TAG and redeploy. See deploy/README.md.
+# Production deployment from published images: nothing is built and the repository is not needed on the server.
+# Put this file and a filled .env (see .env.example) in one folder, then:  docker compose up -d
+# To update: change IMAGE_TAG in .env, then  docker compose pull && docker compose up -d
+# See README.md in this folder.
+name: icca
 services:
   proxy:
     image: ${IMAGE_PREFIX:-ghcr.io/fox-craft/meal-data-collection-dashboard}/proxy:${IMAGE_TAG:?set IMAGE_TAG to a release, for example 1.0.0}

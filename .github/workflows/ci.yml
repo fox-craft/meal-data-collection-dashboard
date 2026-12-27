@@ -40,11 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Check the deployment stack
+      - name: Check the production Compose file
         run: |
           ops/generate-secrets.sh --deploy
-          sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=0.0.0/' deploy/stack.env
-          docker compose --env-file deploy/stack.env -f deploy/portainer-stack.yml config --quiet
+          sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=0.0.0/' deploy/.env
+          docker compose -f deploy/docker-compose.yml config --quiet
 
   images:
     needs: [api, web, stack]

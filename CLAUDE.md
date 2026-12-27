@@ -35,7 +35,7 @@ There is no linter and there are no web tests. API tests need no database or net
 
 Full stack: `cp .env.example .env && docker compose up -d --build` (one address through the Caddy proxy: app at `/`, Keycloak at `/keycloak`, `PUBLIC_URL` in `.env`). `KOBO_MODE=mock` serves the bundled ICCA forms with synthetic submissions. `keycloak/icca-realm.json` is imported only into an empty Keycloak database; `down -v` to re-import.
 
-CI (`.github/workflows/ci.yml`) tests, then publishes five images to ghcr.io on `main` and `v*` tags. Production is `deploy/portainer-stack.yml`, which uses images only: anything it needs from the repo must be built into an image, and a variable or service added to `docker-compose.yml` must be added there and to `deploy/stack.env.example`. The keycloak image drops the realm's test users.
+CI (`.github/workflows/ci.yml`) tests, then publishes five images to ghcr.io on `main` and `v*` tags. Production is `deploy/docker-compose.yml` (Docker Compose on an Ubuntu VM), which uses images only: anything it needs from the repo must be built into an image, and a variable or service added to `docker-compose.yml` must be added there and to `deploy/.env.example`. The keycloak image drops the realm's test users.
 
 ## Architecture
 
